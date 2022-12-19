@@ -73,8 +73,12 @@ class OrderFragment : Fragment() {
 
     @SuppressLint("NotifyDataSetChanged")
     private fun observeView(orderViewModel: OrderViewModel) {
-        val commentClient: TextView = binding.commentClient
-        orderViewModel.commentClient.observe(viewLifecycleOwner) { commentClient.text = it }
+
+        val nameAndOrder: TextView = binding.nameAndOrder
+        orderViewModel.nameAndOrder.observe(viewLifecycleOwner) { nameAndOrder.text = it }
+
+        val timeDelivery: TextView = binding.timeDelivery
+        orderViewModel.timeDelivery.observe(viewLifecycleOwner) { timeDelivery.text = it }
 
         val commentOrder: TextView = binding.commentOrder
         orderViewModel.commentOrder.observe(viewLifecycleOwner) { commentOrder.text = it }

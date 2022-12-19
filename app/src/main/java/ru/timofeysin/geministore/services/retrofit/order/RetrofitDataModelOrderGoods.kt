@@ -89,4 +89,44 @@ class RetrofitDataModelOrderGoods  {
         codes = value
     }
 
+    @SerializedName("address")
+    @Expose
+    private var address: String = ""
+
+    fun getAddress(): String {
+        return address
+    }
+
+    @SerializedName("comment_order")
+    @Expose
+    private var commentOrder: String = ""
+
+    fun getCommentOrder(): String {
+        return commentOrder
+    }
+
+    @SerializedName("idOrder")
+    @Expose
+    private var idOrder: String = ""
+
+    fun getIdOrder(): String {
+        return idOrder
+    }
+
+    @SerializedName("idBitrix")
+    @Expose
+    private var idBitrix: String = ""
+
+    fun getIdBitrix(): String {
+        return idBitrix
+    }
+
+    @SerializedName("clientName")
+    @Expose
+    private var clientName: String = ""
+
+    fun getClientName(): String {
+        return clientName
+    }
+
 }

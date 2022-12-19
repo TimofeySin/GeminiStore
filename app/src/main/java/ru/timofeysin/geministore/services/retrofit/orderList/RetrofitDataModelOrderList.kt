@@ -29,7 +29,7 @@ class RetrofitDataModelOrderList {
         return clientName
     }
 
-    @SerializedName("deliveryTime")
+    @SerializedName("delivery_time")
     @Expose
     private val deliveryTime: String = ""
 
@@ -59,5 +59,23 @@ class RetrofitDataModelOrderList {
     fun getQuantityComplete(): Float {
         return quantityComplete
     }
+
+    @SerializedName("orderSum")
+    @Expose
+    private val orderSum: Float = 0.0F
+
+    fun getOrderSum(): Float {
+        return orderSum
+    }
+
+    @SerializedName("idBitrix")
+    @Expose
+    private val idBitrix: String = ""
+
+    fun getIdBitrix(): String {
+        return idBitrix
+    }
+
+
 
 }

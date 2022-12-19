@@ -32,6 +32,7 @@ class OrderListRecyclerAdapter(private val arrayModelOrderListRetrofit: MutableL
         val deliveryTime : TextView  = itemView.findViewById(R.id.time_delivery)
         val commentText : TextView  = itemView.findViewById(R.id.comment_text)
         val quantityGoods : TextView  = itemView.findViewById(R.id.quantity_goods)
+        val sumOrder : TextView  = itemView.findViewById(R.id.sum_order_view)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
@@ -43,22 +44,20 @@ class OrderListRecyclerAdapter(private val arrayModelOrderListRetrofit: MutableL
     @SuppressLint("ClickableViewAccessibility")
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         val context = holder.itemView.context
-        val nameAndNumber = arrayModelOrderListRetrofit.elementAt(position).clientName+", " +arrayModelOrderListRetrofit.elementAt(position).idOrder
+        val nameAndNumber = arrayModelOrderListRetrofit.elementAt(position).clientName +" / " +
+                arrayModelOrderListRetrofit.elementAt(position).idBitrix +" / " + arrayModelOrderListRetrofit.elementAt(position).idOrder
+        val sumtext = arrayModelOrderListRetrofit.elementAt(position).sumOrder.toString() + context.getText(R.string.currency).toString()
         holder.nameAndNumber.text = nameAndNumber
         holder.deliveryTime.text = arrayModelOrderListRetrofit.elementAt(position).deliveryTime
         holder.commentText.text = arrayModelOrderListRetrofit.elementAt(position).comment
         holder.quantityGoods.text = quantityText(context,arrayModelOrderListRetrofit.elementAt(position))
-
-
-
-
+        holder.sumOrder.text = sumtext
         holder.itemView.setOnClickListener {
             val bundle =
                 bundleOf(Pair("idOrder", arrayModelOrderListRetrofit.elementAt(position).idOrder))
             it.findNavController().navigate(R.id.nav_order, bundle)
         }
     }
-
 
     private fun quantityText(context:Context, orderItem: DataModelOrderList): Spannable {
         val startText = context.getText(R.string.quantity_goods).toString()

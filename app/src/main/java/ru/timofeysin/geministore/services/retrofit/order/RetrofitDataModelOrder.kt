@@ -5,18 +5,6 @@ import com.google.gson.annotations.SerializedName
 
 class RetrofitDataModelOrder {
 
-    @SerializedName("comment_client")
-    @Expose
-    private var commentClient: String = ""
-
-    fun getCommentClient(): String {
-        return commentClient
-    }
-
-    fun setCommentClient(value :String) {
-        commentClient = value
-    }
-
     @SerializedName("comment_order")
     @Expose
     private var commentOrder: String = ""
@@ -53,5 +41,51 @@ class RetrofitDataModelOrder {
         goods = value
     }
 
+    @SerializedName("clientName")
+    @Expose
+    private var clientName: String = ""
 
+    fun getClientName(): String {
+        return clientName
+    }
+
+    fun setClientName(value :String) {
+        clientName = value
+    }
+
+    @SerializedName("idBitrix")
+    @Expose
+    private var idBitrix: String = ""
+
+    fun getIdBitrix(): String {
+        return idBitrix
+    }
+
+    fun setIdBitrix(value :String) {
+        idBitrix = value
+    }
+
+    @SerializedName("delivery_time")
+    @Expose
+    private var deliveryTime: String = ""
+
+    fun getDeliveryTime(): String {
+        return deliveryTime
+    }
+
+    @SerializedName("status")
+    @Expose
+    private var status: String = ""
+
+    fun getStatus(): String {
+        return status
+    }
+
+    @SerializedName("address")
+    @Expose
+    private var address: String = ""
+
+    fun getAddress(): String {
+        return address
+    }
 }

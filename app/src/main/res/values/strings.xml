@@ -14,12 +14,22 @@
 
     <!-- Описания заказа в списке заказов-->
     <string name="name_and_order">Имя клиента, Номер Заказа</string>
-    <string name="time_delivery">00:00 – 00:00</string>
+    <string name="time_delivery">12:00 – 12:30  15.12.2022</string>
     <string name="quantity_goods">Товаров –\u0020</string>
     <string name="quantity_complete">собрано\u0020</string>
     <string name="comment_header">Комментарий:</string>
     <string name="comment_text">текст комментария, текст комментария, текст комментария, текст комментария, текст комментария, текст комментария, текст комментария.</string>
     <string name="avatar">Avatar</string>
+    <string name="sum_order_list">12000 руб.</string>
+    <string name="fon_order_list">Цветочки</string>
+    <string name="order_status">в Сборке</string>
+    <string name="order_status_text">Статус: </string>
+    <string name="currency">руб.</string>
+    <string name="address">Москва, ул. Миклухи Маклая, дом 5 строение 6, этаж 10, квартира 58</string>
+    <string name="email">ivanova@ya.ru</string>
+    <string name="phone">8–000–000–00–00</string>
+    <string name="pay_type">Картой при получении</string>
+    <string name="pay_type_text">Форма оплаты: </string>
     <!-- Логин пароль-->
     <string name="login">Имя пользователя</string>
     <string name="password">Пароль</string>
@@ -29,7 +39,7 @@
 
     <string name="comment_order_head">Комментарий к заказу</string>
     <string name="comment_client_head">Комментарий к клиенту</string>
-    <string name="comment_order">Комментарий к заказу</string>
+    <string name="comment_order">Комментарий к заказу:</string>
     <string name="comment_client">Комментарий к клиенту</string>
     <string name="goods_price">Цена</string>
     <string name="goods_total">Собрано всего</string>

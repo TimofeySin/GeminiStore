@@ -111,33 +111,35 @@
                 android:padding="8sp">
 
                 <TextView
-                    android:id="@+id/comment_client_head"
-                    style="@style/HeaderBold14"
+                    android:id="@+id/name_and_order"
+                    style="@style/HeaderBold20"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingTop="8sp"
-                    android:text="@string/comment_client_head" />
+                    android:text="@string/name_and_order" />
 
                 <TextView
-                    android:id="@+id/comment_client"
+                    android:id="@+id/time_delivery"
                     style="@style/TextRegular14"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/comment_client" />
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/time_delivery" />
 
                 <TextView
                     android:id="@+id/comment_order_head"
                     style="@style/HeaderBold14"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/comment_order_head" />
+                    android:text="@string/comment_order" />
 
                 <TextView
                     android:id="@+id/comment_order"
                     style="@style/TextRegular14"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/comment_header" />
+                    android:text="@string/comment_text" />
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>

@@ -14,31 +14,61 @@ import android.widget.TextView
 import androidx.core.text.color
 import androidx.recyclerview.widget.RecyclerView
 import ru.timofeysin.geministore.R
-import ru.timofeysin.geministore.services.glide.ServiceGlide
 import ru.timofeysin.geministore.models.orderModels.DataModelOrderGoods
+import ru.timofeysin.geministore.services.glide.ServiceGlide
 
 
-class OrderRecyclerAdapter(private val arrayModelOrderGood: MutableList<DataModelOrderGoods>, fragmentModel :OrderViewModel) :
-    RecyclerView.Adapter<OrderRecyclerAdapter.MyViewHolder>() {
-    val fragmentModelNew = fragmentModel
+class OrderRecyclerAdapter(
+    private val arrayModelOrderGood: MutableList<DataModelOrderGoods>,
+    fragmentModel: OrderViewModel
+) :
+    RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+    private val fragmentModelNew = fragmentModel
+
     class MyViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val priceGoods: TextView = itemView.findViewById(R.id.good_price)
-        val totalGoods: TextView = itemView.findViewById(R.id.good_total)
-        val nameGoods: TextView = itemView.findViewById(R.id.good_description)
-        val commentGoods: TextView = itemView.findViewById(R.id.good_comment)
-        val imageGoods: ImageView = itemView.findViewById(R.id.good_image)
-        val buttonClear: Button = itemView.findViewById(R.id.button_clear)
+            val priceGoods: TextView = itemView.findViewById(R.id.good_price)
+            val totalGoods: TextView = itemView.findViewById(R.id.good_total)
+            val nameGoods: TextView = itemView.findViewById(R.id.good_description)
+            val commentGoods: TextView = itemView.findViewById(R.id.good_comment)
+            val imageGoods: ImageView = itemView.findViewById(R.id.good_image)
+            val buttonClear: Button = itemView.findViewById(R.id.button_clear)
+    }
+
+    class MyViewHolderFirst(itemView: View) : RecyclerView.ViewHolder(itemView) {
+            val address: TextView = itemView.findViewById(R.id.address)
 
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
-        val itemView = LayoutInflater.from(parent.context)
-            .inflate(R.layout.order_goods_item, parent, false)
-        return MyViewHolder(itemView)
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+        val itemView: View
+         if (viewType == 1) {
+            itemView = LayoutInflater.from(parent.context)
+                .inflate(R.layout.first_order_goods_item, parent, false)
+             return MyViewHolderFirst(itemView)
+        } else {
+             itemView = LayoutInflater.from(parent.context)
+                .inflate(R.layout.order_goods_item, parent, false)
+             return MyViewHolder(itemView)
+        }
     }
 
     @SuppressLint("ClickableViewAccessibility")
-    override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+        if (position == 0) {
+            getViewHolderZeroPosition(holder as MyViewHolderFirst, position)
+        } else {
+            getViewHolderGoods(holder as MyViewHolder, position)
+        }
+    }
+
+    private fun getViewHolderZeroPosition(holder: MyViewHolderFirst, position: Int) {
+       // val context = holder.itemView.context
+        holder.address.text = arrayModelOrderGood[position].address
+
+
+    }
+
+    private fun getViewHolderGoods(holder: MyViewHolder, position: Int) {
         val context = holder.itemView.context
         holder.nameGoods.text = arrayModelOrderGood[position].nameGoods
         holder.priceGoods.text = arrayModelOrderGood[position].priceGoods.toString()
@@ -51,7 +81,7 @@ class OrderRecyclerAdapter(private val arrayModelOrderGood: MutableList<DataMode
         ServiceGlide().getImage(arrayModelOrderGood[position].id, holder.imageGoods, context)
         holder.buttonClear.setOnClickListener {
             arrayModelOrderGood[position].completeGoods = 0F
-            fragmentModelNew.updateAdapter(1,position)
+            fragmentModelNew.updateAdapter(1, position)
         }
     }
 
@@ -72,6 +102,10 @@ class OrderRecyclerAdapter(private val arrayModelOrderGood: MutableList<DataMode
         return SpannableStringBuilder()
             .append("Собрано ")
             .color(highlightingColor) { append("$quantityComplete из $quantityFull") }
+    }
+
+    override fun getItemViewType(position: Int): Int {
+        return if (position == 0) 1 else 2
     }
 
 }

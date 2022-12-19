@@ -35,8 +35,11 @@ class OrderViewModel(application: Application) : AndroidViewModel(application) {
     private val _progressBar = MutableLiveData<Int>().apply { value = View.INVISIBLE }
     var progressBar: LiveData<Int> = _progressBar
 
-    private val _commentClient = MutableLiveData<String>().apply { value = "" }
-    val commentClient: LiveData<String> = _commentClient
+    private val _nameAndOrder = MutableLiveData<String>().apply { value = "" }
+    val nameAndOrder: LiveData<String> = _nameAndOrder
+
+    private val _timeDelivery = MutableLiveData<String>().apply { value = "" }
+    val timeDelivery: LiveData<String> = _timeDelivery
 
     private val _commentOrder = MutableLiveData<String>().apply { value = "" }
     val commentOrder: LiveData<String> = _commentOrder
@@ -64,7 +67,17 @@ class OrderViewModel(application: Application) : AndroidViewModel(application) {
         CoroutineScope(Dispatchers.IO).launch {
             dataModelOrder = TakeInternetData().getOrderAsync(idOrder,contextApp)
             dataModelOrder?.let {
-                _commentClient.postValue(it.commentClient)
+                _nameAndOrder.postValue(it.clientName + ", " +it.idBitrix)
+                _timeDelivery.postValue(it.deliveryTime)
+
+
+
+
+
+                //val nameAndNumber = arrayModelOrderListRetrofit.elementAt(position).clientName +" / " +
+                 //       arrayModelOrderListRetrofit.elementAt(position).idBitrix +" / " + arrayModelOrderListRetrofit.elementAt(position).idOrder
+
+
                 _commentOrder.postValue(it.commentOrder)
                 _idOrder.postValue(it.idOrder)
                 _orderGoods.postValue(it.orderGoods)

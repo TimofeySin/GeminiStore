@@ -10,6 +10,8 @@ var clientName  = ""
     var deliveryTime  = ""
     var quantityFull  = 0.0F
     var quantityComplete  = 0.0F
+    var sumOrder  = 0.0F
+    var idBitrix = ""
 
     init {
         this.clientName = retrofit.getClientName()
@@ -19,6 +21,9 @@ var clientName  = ""
         this.deliveryTime = retrofit.getDeliveryTime()
         this.quantityFull = retrofit.getQuantityFull()
         this.quantityComplete = retrofit.getQuantityComplete()
+        this.sumOrder = retrofit.getOrderSum()
+        this.idBitrix = retrofit.getIdBitrix()
+
     }
 
 
