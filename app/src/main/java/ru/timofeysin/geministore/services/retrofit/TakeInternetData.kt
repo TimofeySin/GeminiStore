@@ -41,14 +41,14 @@ class TakeInternetData {
         return listOfDataOrder
     }
 
-    suspend fun getOrderAsync(idOrder: String,context:Context): DataModelOrder {
+    suspend fun getOrderAsync(idOrder: String,dateOrder:String, context:Context): DataModelOrder {
         var dataModelOrder = DataModelOrder()
         val db = UploadManagerDatabase.getInstance(context)
         coroutineScope{
             try {
                 val roomRes =db.uploadManagerDAO.getForOrderNumberAndType(idOrder,OrderType.ClientOrder)
                 if(roomRes==null){
-                val retrofitDataModelOrder = apiService.getOrderAsync(idOrder)
+                val retrofitDataModelOrder = apiService.getOrderAsync(idOrder,dateOrder)
                 dataModelOrder = DataModelOrder(retrofitDataModelOrder)
                 }else{
                     val retrofitDataModelOrder =  Gson().fromJson(roomRes.jsonString,

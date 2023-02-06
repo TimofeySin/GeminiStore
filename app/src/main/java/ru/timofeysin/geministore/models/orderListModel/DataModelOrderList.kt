@@ -5,6 +5,7 @@ import ru.timofeysin.geministore.services.retrofit.orderList.RetrofitDataModelOr
 class DataModelOrderList(retrofit : RetrofitDataModelOrderList) {
 var clientName  = ""
     var idOrder  = ""
+    var dataOrder = ""
     var mobile  = ""
     var comment  = ""
     var deliveryTime  = ""
@@ -16,6 +17,7 @@ var clientName  = ""
     init {
         this.clientName = retrofit.getClientName()
         this.idOrder = retrofit.getIdOrder()
+        this.dataOrder = retrofit.getDateOrder()
         this.mobile = retrofit.getMobile()
         this.comment = retrofit.getComment()
         this.deliveryTime = retrofit.getDeliveryTime()
@@ -23,7 +25,6 @@ var clientName  = ""
         this.quantityComplete = retrofit.getQuantityComplete()
         this.sumOrder = retrofit.getOrderSum()
         this.idBitrix = retrofit.getIdBitrix()
-
     }
 
 

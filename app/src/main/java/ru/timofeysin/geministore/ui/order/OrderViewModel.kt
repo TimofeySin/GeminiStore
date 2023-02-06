@@ -47,6 +47,21 @@ class OrderViewModel(application: Application) : AndroidViewModel(application) {
     private val _idOrder = MutableLiveData<String>().apply { value = "" }
     val idOrder: LiveData<String> = _idOrder
 
+    private val _address = MutableLiveData<String>().apply { value = "" }
+    val address: LiveData<String> = _address
+
+    private val _email = MutableLiveData<String>().apply { value = "" }
+    val email: LiveData<String> = _email
+
+    private val _phone = MutableLiveData<String>().apply { value = "" }
+    val phone: LiveData<String> = _phone
+
+    private val _typePay = MutableLiveData<String>().apply { value = "" }
+    val typePay: LiveData<String> = _typePay
+
+    private val _status = MutableLiveData<String>().apply { value = "" }
+    val status: LiveData<String> = _status
+
 
     private val _orderGoods =
         MutableLiveData<MutableList<DataModelOrderGoods>>().apply { value = mutableListOf() }
@@ -62,23 +77,19 @@ class OrderViewModel(application: Application) : AndroidViewModel(application) {
         MutableLiveData<UpdaterAdapter>().apply { value = UpdaterAdapter(0, 0) }
     val updaterAdapter: LiveData<UpdaterAdapter> = _updaterAdapter
 
-    fun fetchData(idOrder: String) {
+    fun fetchData(idOrder: String,dateOrder:String) {
         _progressBar.postValue(View.VISIBLE)
         CoroutineScope(Dispatchers.IO).launch {
-            dataModelOrder = TakeInternetData().getOrderAsync(idOrder,contextApp)
+            dataModelOrder = TakeInternetData().getOrderAsync(idOrder,dateOrder,contextApp)
             dataModelOrder?.let {
                 _nameAndOrder.postValue(it.clientName + ", " +it.idBitrix)
                 _timeDelivery.postValue(it.deliveryTime)
-
-
-
-
-
-                //val nameAndNumber = arrayModelOrderListRetrofit.elementAt(position).clientName +" / " +
-                 //       arrayModelOrderListRetrofit.elementAt(position).idBitrix +" / " + arrayModelOrderListRetrofit.elementAt(position).idOrder
-
-
+                _email.postValue(it.email)
+                _phone.postValue(it.phone)
+                _typePay.postValue(it.typePay)
+                _status.postValue(it.status)
                 _commentOrder.postValue(it.commentOrder)
+                _address.postValue(it.address)
                 _idOrder.postValue(it.idOrder)
                 _orderGoods.postValue(it.orderGoods)
                 _progressBar.postValue(View.INVISIBLE)

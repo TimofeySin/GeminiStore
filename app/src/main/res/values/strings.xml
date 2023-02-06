@@ -29,7 +29,7 @@
     <string name="email">ivanova@ya.ru</string>
     <string name="phone">8–000–000–00–00</string>
     <string name="pay_type">Картой при получении</string>
-    <string name="pay_type_text">Форма оплаты: </string>
+    <string name="pay_type_text">Форма оплаты:\u0020</string>
     <!-- Логин пароль-->
     <string name="login">Имя пользователя</string>
     <string name="password">Пароль</string>

@@ -20,52 +20,55 @@ import ru.timofeysin.geministore.services.glide.ServiceGlide
 
 class OrderRecyclerAdapter(
     private val arrayModelOrderGood: MutableList<DataModelOrderGoods>,
-    fragmentModel: OrderViewModel
+    fragmentModel: OrderViewModel,
+    private val orderViewModel :OrderViewModel
 ) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     private val fragmentModelNew = fragmentModel
 
     class MyViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-            val priceGoods: TextView = itemView.findViewById(R.id.good_price)
-            val totalGoods: TextView = itemView.findViewById(R.id.good_total)
-            val nameGoods: TextView = itemView.findViewById(R.id.good_description)
-            val commentGoods: TextView = itemView.findViewById(R.id.good_comment)
-            val imageGoods: ImageView = itemView.findViewById(R.id.good_image)
-            val buttonClear: Button = itemView.findViewById(R.id.button_clear)
+        val priceGoods: TextView = itemView.findViewById(R.id.good_price)
+        val totalGoods: TextView = itemView.findViewById(R.id.good_total)
+        val nameGoods: TextView = itemView.findViewById(R.id.good_description)
+        val commentGoods: TextView = itemView.findViewById(R.id.good_comment)
+        val imageGoods: ImageView = itemView.findViewById(R.id.good_image)
+        val buttonClear: Button = itemView.findViewById(R.id.button_clear)
     }
 
     class MyViewHolderFirst(itemView: View) : RecyclerView.ViewHolder(itemView) {
-            val address: TextView = itemView.findViewById(R.id.address)
-
+        val address: TextView = itemView.findViewById(R.id.address)
+        val email: TextView = itemView.findViewById(R.id.email)
+        val phone: TextView = itemView.findViewById(R.id.phone)
+        val typePay: TextView = itemView.findViewById(R.id.type_pay)
+        val status: TextView = itemView.findViewById(R.id.status_text)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-        val itemView: View
-         if (viewType == 1) {
-            itemView = LayoutInflater.from(parent.context)
-                .inflate(R.layout.first_order_goods_item, parent, false)
-             return MyViewHolderFirst(itemView)
+        val itemView: View = LayoutInflater.from(parent.context)
+            .inflate(viewType, parent, false)
+        return if (viewType == R.layout.first_order_goods_item) {
+            MyViewHolderFirst(itemView)
         } else {
-             itemView = LayoutInflater.from(parent.context)
-                .inflate(R.layout.order_goods_item, parent, false)
-             return MyViewHolder(itemView)
+            MyViewHolder(itemView)
         }
+
     }
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        if (position == 0) {
-            getViewHolderZeroPosition(holder as MyViewHolderFirst, position)
-        } else {
-            getViewHolderGoods(holder as MyViewHolder, position)
+        when (holder){
+            is MyViewHolderFirst -> getViewHolderZeroPosition(holder, position)
+            is MyViewHolder -> getViewHolderGoods(holder, position)
         }
     }
 
     private fun getViewHolderZeroPosition(holder: MyViewHolderFirst, position: Int) {
-       // val context = holder.itemView.context
-        holder.address.text = arrayModelOrderGood[position].address
-
-
+        // val context = holder.itemView.context
+        holder.address.text = orderViewModel.address.value
+        holder.email.text = orderViewModel.email.value
+        holder.phone.text = orderViewModel.phone.value
+        holder.typePay.text = orderViewModel.typePay.value
+        holder.status.text = orderViewModel.status.value
     }
 
     private fun getViewHolderGoods(holder: MyViewHolder, position: Int) {
@@ -105,7 +108,7 @@ class OrderRecyclerAdapter(
     }
 
     override fun getItemViewType(position: Int): Int {
-        return if (position == 0) 1 else 2
+        return if (position == 0) R.layout.first_order_goods_item else R.layout.order_goods_item
     }
 
 }

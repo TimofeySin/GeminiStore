@@ -54,7 +54,7 @@ class OrderListRecyclerAdapter(private val arrayModelOrderListRetrofit: MutableL
         holder.sumOrder.text = sumtext
         holder.itemView.setOnClickListener {
             val bundle =
-                bundleOf(Pair("idOrder", arrayModelOrderListRetrofit.elementAt(position).idOrder))
+                bundleOf("idOrder" to arrayModelOrderListRetrofit.elementAt(position).idOrder,"dataOrder" to  arrayModelOrderListRetrofit.elementAt(position).dataOrder)
             it.findNavController().navigate(R.id.nav_order, bundle)
         }
     }

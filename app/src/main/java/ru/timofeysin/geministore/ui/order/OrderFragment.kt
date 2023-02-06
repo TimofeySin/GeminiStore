@@ -30,6 +30,7 @@ class OrderFragment : Fragment() {
     private var broadcastReceiver: BroadcastReceiver? = null
     private var alertAnimation: ObjectAnimator? = null
     private var idOrder: String = ""
+    private var orderDate: String = ""
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -54,7 +55,8 @@ class OrderFragment : Fragment() {
         val bundle = arguments
         bundle?.let {
             idOrder = it.getString("idOrder").toString()
-            orderViewModel.fetchData(idOrder)
+            orderDate = it.getString("orderDate").toString()
+            orderViewModel.fetchData(idOrder,orderDate)
         }
         observeView(orderViewModel)
 
@@ -83,11 +85,10 @@ class OrderFragment : Fragment() {
         val commentOrder: TextView = binding.commentOrder
         orderViewModel.commentOrder.observe(viewLifecycleOwner) { commentOrder.text = it }
 
-
         val goodsList: RecyclerView = binding.orderGoods
         goodsList.layoutManager = LinearLayoutManager(context)
         orderViewModel.orderGoods.observe(viewLifecycleOwner) {
-            goodsList.adapter = orderViewModelGlobal?.let { it1 -> OrderRecyclerAdapter(it, it1) }
+            goodsList.adapter = orderViewModelGlobal?.let { it1 -> OrderRecyclerAdapter(it, it1,orderViewModel) }
         }
         orderViewModel.updaterAdapter.observe(viewLifecycleOwner) {
             when (it.action) {

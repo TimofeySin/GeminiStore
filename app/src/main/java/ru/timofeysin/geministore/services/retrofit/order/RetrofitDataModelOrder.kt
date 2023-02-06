@@ -88,4 +88,65 @@ class RetrofitDataModelOrder {
     fun getAddress(): String {
         return address
     }
+    fun setAddress(value :  String) {
+        address = value
+    }
+
+    @SerializedName("type_pay")
+    @Expose
+    private var typePay: String = ""
+
+    fun getTypePay(): String {
+        return typePay
+    }
+    fun setTypePay(value :  String) {
+        typePay = value
+    }
+
+    @SerializedName("type_delivery")
+    @Expose
+    private var typeDelivery: String = ""
+
+    fun getTypeDelivery(): String {
+        return typeDelivery
+    }
+    fun setTypeDelivery(value :  String) {
+        typeDelivery = value
+    }
+
+    @SerializedName("comment_client")
+    @Expose
+    private var commentClient: String = ""
+
+    fun getCommentClient(): String {
+        return commentClient
+    }
+    fun setCommentClient(value :  String) {
+        commentClient = value
+    }
+
+    @SerializedName("phone")
+    @Expose
+    private var phone: String = ""
+
+    fun getPhone(): String {
+        return phone
+    }
+    fun setPhone(value :  String) {
+        phone = value
+    }
+
+    @SerializedName("email")
+    @Expose
+    private var email: String = ""
+
+    fun getEmail(): String {
+        return email
+    }
+    fun setEmail(value :  String) {
+        email = value
+    }
+
+
+
 }

@@ -13,6 +13,14 @@ class RetrofitDataModelOrderList {
         return idOrder
     }
 
+    @SerializedName("date_order")
+    @Expose
+    private val dateOrder: String = ""
+
+    fun getDateOrder(): String {
+        return dateOrder
+    }
+
     @SerializedName("Comment")
     @Expose
     private val comment: String = ""

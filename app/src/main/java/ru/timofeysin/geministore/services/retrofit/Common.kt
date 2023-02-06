@@ -4,7 +4,7 @@ import okhttp3.*
 
 
 object Common {
-    const val BASE_URL = "http://ber.aplu.tk"
+    const val BASE_URL = "http://ber.bliznetsy24.ru"
     //const val BASE_URL = "http://192.168.32.9"
     //const val BASE_URL = "http://31.135.9.35"
     val makeRetrofitService: RetrofitServices
