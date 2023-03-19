@@ -31,11 +31,13 @@ class LoginFragment : Fragment() {
         _binding!!.Enter.setOnClickListener {
             val login = _binding!!.textLogin.text.toString()
             val pass = _binding!!.textPassword.text.toString()
+            binding.progressBar2.visibility = View.VISIBLE
             loginViewModel.checkLogin(login,pass)
         }
 
 
         loginViewModel.resultCheck.observe(viewLifecycleOwner) {
+            binding.progressBar2.visibility = View.INVISIBLE
             if (it == "OK") {
                 _binding!!.Enter.findNavController().navigate(R.id.nav_order_list)
             }else if (it != "") {
