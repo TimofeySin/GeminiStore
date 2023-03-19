@@ -17,25 +17,28 @@ class DataModelOrderGoods(orderGoods: RetrofitDataModelOrderGoods?) {
     var clientName: String = ""
     var idBitrix: String = ""
     var idOrder: String = ""
+    var unit: String = ""
+
     constructor() : this(RetrofitDataModelOrderGoods())
 
     init {
-        this.priceGoods = orderGoods!!.getPriceGoods()
-        this.totalGoods = orderGoods.getTotalGoods()
-        this.completeGoods = orderGoods.getCompleteGoods()
-        this.nameGoods = orderGoods.getNameGoods()
-        this.commentGoods = orderGoods.getCommentGoods()
-        this.address = orderGoods.getAddress()
-        this.commentOrder = orderGoods.getCommentOrder()
-        this.address = orderGoods.getAddress()
-        this.clientName = orderGoods.getClientName()
-        this.deliveryTime = orderGoods.getClientName()
-        this.idBitrix= orderGoods.getIdBitrix()
-        this.idOrder= orderGoods.getIdOrder()
-
-        orderGoods.getCodes().forEach {
+            this.priceGoods = orderGoods?.getPriceGoods() ?: 0.0F
+            this.totalGoods = orderGoods?.getTotalGoods() ?: 0.0F
+            this.completeGoods = orderGoods?.getCompleteGoods() ?: 0.0F
+            this.nameGoods = orderGoods?.getNameGoods() ?: ""
+            this.commentGoods = orderGoods?.getCommentGoods() ?: ""
+            this.address = orderGoods?.getAddress() ?: ""
+            this.commentOrder = orderGoods?.getCommentOrder() ?: ""
+            this.address = orderGoods?.getAddress() ?: ""
+            this.clientName = orderGoods?.getClientName() ?: ""
+            this.deliveryTime = orderGoods?.getClientName() ?: ""
+            this.idBitrix = orderGoods?.getIdBitrix() ?: ""
+            this.idOrder = orderGoods?.getIdOrder() ?: ""
+            this.unit = orderGoods?.getUnit() ?: ""
+        orderGoods?.getCodes()?.forEach {
             this.codes.add(DataModelCodes(it))
         }
+
     }
 
 
@@ -47,6 +50,7 @@ class DataModelOrderGoods(orderGoods: RetrofitDataModelOrderGoods?) {
         retrofitDataModelOrderGoods.setNameGoods(nameGoods)
         retrofitDataModelOrderGoods.setPriceGoods(priceGoods)
         retrofitDataModelOrderGoods.setTotalGoods(totalGoods)
+        retrofitDataModelOrderGoods.setUnit(unit)
 
         val arrayCodes = arrayOfNulls<RetrofitDataModelCodes>(codes.size)
         for (i in arrayCodes.indices) {

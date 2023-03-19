@@ -24,7 +24,6 @@ import kotlinx.coroutines.launch
 import ru.timofeysin.geministore.services.uploadWorker.UploadWorker
 
 
-
 class OrderViewModel(application: Application) : AndroidViewModel(application) {
     @SuppressLint("StaticFieldLeak")
     private val contextApp = application.applicationContext
@@ -77,12 +76,12 @@ class OrderViewModel(application: Application) : AndroidViewModel(application) {
         MutableLiveData<UpdaterAdapter>().apply { value = UpdaterAdapter(0, 0) }
     val updaterAdapter: LiveData<UpdaterAdapter> = _updaterAdapter
 
-    fun fetchData(idOrder: String,dateOrder:String) {
+    fun fetchData(idOrder: String, dateOrder: String) {
         _progressBar.postValue(View.VISIBLE)
         CoroutineScope(Dispatchers.IO).launch {
-            dataModelOrder = TakeInternetData().getOrderAsync(idOrder,dateOrder,contextApp)
+            dataModelOrder = TakeInternetData().getOrderAsync(idOrder, dateOrder, contextApp)
             dataModelOrder?.let {
-                _nameAndOrder.postValue(it.clientName + ", " +it.idBitrix)
+                _nameAndOrder.postValue(it.clientName + ", " + it.idBitrix)
                 _timeDelivery.postValue(it.deliveryTime)
                 _email.postValue(it.email)
                 _phone.postValue(it.phone)
@@ -150,7 +149,7 @@ class OrderViewModel(application: Application) : AndroidViewModel(application) {
                         buttonVisible = View.INVISIBLE,
                         alertVisible = View.VISIBLE,
                         headAlert = "",
-                        totalAlert = "${Math.round((goods.goods!!.completeGoods + goods.quantity) *1000F)/1000F} $del ${goods.goods!!.totalGoods}",
+                        totalAlert = "${Math.round((goods.goods!!.completeGoods + goods.quantity) * 1000F) / 1000F} $del ${goods.goods!!.totalGoods}",
                         descAlert = goods.goods!!.nameGoods,
                         colorAlert = contextApp.getColor(R.color.green)
                     )
@@ -210,32 +209,34 @@ class OrderViewModel(application: Application) : AndroidViewModel(application) {
     fun saveData() {
         dataModelOrder?.let {
             CoroutineScope(Dispatchers.IO).launch {
-                val uploadM = UploadManager().getClientOrderUploadManager(it.getRetrofitDataModelOrder())
+                val uploadM =
+                    UploadManager().getClientOrderUploadManager(it.getRetrofitDataModelOrder())
                 db.uploadManagerDAO.insert(uploadM)
 
                 val myWorkRequest = OneTimeWorkRequest.Builder(UploadWorker::class.java).build()
                 WorkManager.getInstance().enqueue(myWorkRequest)
-                Log.d("DAOManager","WorkManager один запуск")
+                Log.d("DAOManager", "WorkManager один запуск")
             }
         }
     }
 
-    fun updateAdapter(action :Int,pos :Int){
+    fun updateAdapter(action: Int, pos: Int) {
         _updaterAdapter.postValue(UpdaterAdapter(action, pos))
     }
 
     fun addQuantityGoods() {
         newGoods?.let {
             if (it.position != 0) {
-                dataModelOrder!!.orderGoods[it.position].completeGoods +=it.quantity
+                dataModelOrder!!.orderGoods[it.position].completeGoods += it.quantity
 
-                dataModelOrder!!.orderGoods[it.position].completeGoods =  Math.round(dataModelOrder!!.orderGoods[it.position].completeGoods * 1000.0F) / 1000.0F
-                updateAdapter(1,it.position)
+                dataModelOrder!!.orderGoods[it.position].completeGoods =
+                    Math.round(dataModelOrder!!.orderGoods[it.position].completeGoods * 1000.0F) / 1000.0F
+                updateAdapter(1, it.position)
                 _updaterAdapter.postValue(UpdaterAdapter(1, it.position))
             } else {
                 val size = dataModelOrder!!.orderGoods.size
                 dataModelOrder!!.orderGoods.add(it.goods!!)
-                updateAdapter(2,size)
+                updateAdapter(2, size)
 
             }
         }

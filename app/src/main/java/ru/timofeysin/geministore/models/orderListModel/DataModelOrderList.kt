@@ -13,6 +13,7 @@ var clientName  = ""
     var quantityComplete  = 0.0F
     var sumOrder  = 0.0F
     var idBitrix = ""
+    var numPositions = 0
 
     init {
         this.clientName = retrofit.getClientName()
@@ -25,6 +26,7 @@ var clientName  = ""
         this.quantityComplete = retrofit.getQuantityComplete()
         this.sumOrder = retrofit.getOrderSum()
         this.idBitrix = retrofit.getIdBitrix()
+        this.numPositions = retrofit.getIdNumPositions()
     }
 
 

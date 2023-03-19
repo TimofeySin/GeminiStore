@@ -19,8 +19,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import ru.timofeysin.geministore.databinding.FragmentOrderBinding
 
-
-
 class OrderFragment : Fragment() {
 
     private var _binding: FragmentOrderBinding? = null
@@ -30,7 +28,7 @@ class OrderFragment : Fragment() {
     private var broadcastReceiver: BroadcastReceiver? = null
     private var alertAnimation: ObjectAnimator? = null
     private var idOrder: String = ""
-    private var orderDate: String = ""
+    private var dataOrder: String = ""
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -55,8 +53,8 @@ class OrderFragment : Fragment() {
         val bundle = arguments
         bundle?.let {
             idOrder = it.getString("idOrder").toString()
-            orderDate = it.getString("orderDate").toString()
-            orderViewModel.fetchData(idOrder,orderDate)
+            dataOrder = it.getString("dataOrder").toString()
+            orderViewModel.fetchData(idOrder,dataOrder)
         }
         observeView(orderViewModel)
 

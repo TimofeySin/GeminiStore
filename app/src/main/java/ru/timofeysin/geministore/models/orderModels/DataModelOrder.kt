@@ -4,7 +4,7 @@ import ru.timofeysin.geministore.services.retrofit.order.RetrofitDataModelOrder
 import ru.timofeysin.geministore.services.retrofit.order.RetrofitDataModelOrderGoods
 
 
-class DataModelOrder(modelOrder: RetrofitDataModelOrder) {
+class DataModelOrder(modelOrder: RetrofitDataModelOrder, type: Int) {
     var idOrder: String = ""
     var commentClient: String = ""
     var commentOrder: String = ""
@@ -19,7 +19,7 @@ class DataModelOrder(modelOrder: RetrofitDataModelOrder) {
     var phone: String = ""
     var orderGoods: MutableList<DataModelOrderGoods> = mutableListOf()
 
-    constructor() : this(RetrofitDataModelOrder())
+    constructor() : this(RetrofitDataModelOrder(),1)
 
     init {
         this.commentOrder = modelOrder.getCommentOrder()
@@ -34,6 +34,7 @@ class DataModelOrder(modelOrder: RetrofitDataModelOrder) {
         this.idBitrix = modelOrder.getIdBitrix()
         this.deliveryTime = modelOrder.getDeliveryTime()
         this.clientName = modelOrder.getClientName()
+        if (type == 2){orderGoods.add(DataModelOrderGoods(null))}
         modelOrder.getGoods().forEach {
             orderGoods.add(DataModelOrderGoods(it))
         }

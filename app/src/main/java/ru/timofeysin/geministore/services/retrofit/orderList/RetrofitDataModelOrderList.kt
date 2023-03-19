@@ -60,6 +60,15 @@ class RetrofitDataModelOrderList {
     fun getQuantityFull(): Float {
         return quantityFull
     }
+
+    @SerializedName("NumPositions")
+    @Expose
+    private val numPositions: Int = 0
+
+    fun getIdNumPositions(): Int {
+        return numPositions
+    }
+
     @SerializedName("QuantityComplete")
     @Expose
     private val quantityComplete: Float = 0.0F

@@ -15,8 +15,9 @@ interface RetrofitServices {
     suspend fun getGoodsAsync(@Query("code") idGoods:String?): RetrofitDataModelOrderGoods
 
     @GET(Common.REST_URL + "/Order/")
-    suspend fun getOrderAsync(@Query("idOrder,date") idOrder:String?,dateOrder:String?): RetrofitDataModelOrder
-
+    suspend fun getOrderAsync(
+        @Query("idOrder") idOrder:String?,
+        @Query("orderData") dataOrder:String?): RetrofitDataModelOrder
     @POST(Common.REST_URL + "/SaveOrder/")
     @Headers("Content-Type: application/json")
     suspend fun saveOrder(@Body requestBody: String): String

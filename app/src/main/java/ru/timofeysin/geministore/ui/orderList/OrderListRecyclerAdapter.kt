@@ -33,6 +33,7 @@ class OrderListRecyclerAdapter(private val arrayModelOrderListRetrofit: MutableL
         val commentText : TextView  = itemView.findViewById(R.id.comment_text)
         val quantityGoods : TextView  = itemView.findViewById(R.id.quantity_goods)
         val sumOrder : TextView  = itemView.findViewById(R.id.sum_order_view)
+        val numPositions : TextView  = itemView.findViewById(R.id.num_positions)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
@@ -41,17 +42,18 @@ class OrderListRecyclerAdapter(private val arrayModelOrderListRetrofit: MutableL
         return MyViewHolder(itemView)
     }
 
-    @SuppressLint("ClickableViewAccessibility")
+    @SuppressLint("ClickableViewAccessibility", "SetTextI18n")
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         val context = holder.itemView.context
         val nameAndNumber = arrayModelOrderListRetrofit.elementAt(position).clientName +" / " +
                 arrayModelOrderListRetrofit.elementAt(position).idBitrix +" / " + arrayModelOrderListRetrofit.elementAt(position).idOrder
-        val sumtext = arrayModelOrderListRetrofit.elementAt(position).sumOrder.toString() + context.getText(R.string.currency).toString()
+        val sumText = arrayModelOrderListRetrofit.elementAt(position).sumOrder.toString() + context.getText(R.string.currency).toString()
         holder.nameAndNumber.text = nameAndNumber
         holder.deliveryTime.text = arrayModelOrderListRetrofit.elementAt(position).deliveryTime
         holder.commentText.text = arrayModelOrderListRetrofit.elementAt(position).comment
         holder.quantityGoods.text = quantityText(context,arrayModelOrderListRetrofit.elementAt(position))
-        holder.sumOrder.text = sumtext
+        holder.numPositions.text = context.getText(R.string.num_positions).toString() + arrayModelOrderListRetrofit.elementAt(position).numPositions.toString()
+        holder.sumOrder.text = sumText
         holder.itemView.setOnClickListener {
             val bundle =
                 bundleOf("idOrder" to arrayModelOrderListRetrofit.elementAt(position).idOrder,"dataOrder" to  arrayModelOrderListRetrofit.elementAt(position).dataOrder)

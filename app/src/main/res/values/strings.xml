@@ -14,8 +14,10 @@
 
     <!-- Описания заказа в списке заказов-->
     <string name="name_and_order">Имя клиента, Номер Заказа</string>
-    <string name="time_delivery">12:00 – 12:30  15.12.2022</string>
-    <string name="quantity_goods">Товаров –\u0020</string>
+    <string name="time_delivery">12:00 – 12:30  </string>
+=
+    <string name="num_positions">Позиций –\u0020</string>
+    <string name="quantity_goods">Всего товаров –\u0020</string>
     <string name="quantity_complete">собрано\u0020</string>
     <string name="comment_header">Комментарий:</string>
     <string name="comment_text">текст комментария, текст комментария, текст комментария, текст комментария, текст комментария, текст комментария, текст комментария.</string>
@@ -112,7 +114,6 @@
     <string name="service_connected_last_barcode">%s</string>
 
     <string name="urovo_name">SR5600–8170\nDC:OD:30:DC:OD:30</string>
-
 
 
 

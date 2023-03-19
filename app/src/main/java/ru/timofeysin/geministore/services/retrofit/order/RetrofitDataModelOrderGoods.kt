@@ -53,6 +53,18 @@ class RetrofitDataModelOrderGoods  {
         nameGoods = value
     }
 
+    @SerializedName("unit")
+    @Expose
+    private var unit: String = ""
+
+    fun getUnit(): String {
+        return unit
+    }
+
+    fun setUnit(value : String) {
+        unit = value
+    }
+
     @SerializedName("comment_good")
     @Expose
     private var commentGood: String = ""

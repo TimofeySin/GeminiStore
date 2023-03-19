@@ -71,10 +71,11 @@ class OrderRecyclerAdapter(
         holder.status.text = orderViewModel.status.value
     }
 
+    @SuppressLint("SetTextI18n")
     private fun getViewHolderGoods(holder: MyViewHolder, position: Int) {
         val context = holder.itemView.context
         holder.nameGoods.text = arrayModelOrderGood[position].nameGoods
-        holder.priceGoods.text = arrayModelOrderGood[position].priceGoods.toString()
+        holder.priceGoods.text = arrayModelOrderGood[position].priceGoods.toString() + " "+arrayModelOrderGood[position].unit
         holder.totalGoods.text = quantityText(context, arrayModelOrderGood[position])
         if (arrayModelOrderGood[position].commentGoods == "") {
             holder.commentGoods.visibility = GONE
