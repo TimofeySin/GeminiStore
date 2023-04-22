@@ -114,7 +114,10 @@
     <string name="service_connected_last_barcode">%s</string>
 
     <string name="urovo_name">SR5600–8170\nDC:OD:30:DC:OD:30</string>
-
+    <string name="enter_quantity">Количество</string>
+    <string name="minus">-</string>
+    <string name="plus">+</string>
+    <string name="enter_value">Ок</string>
 
 
 </resources>
