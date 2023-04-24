@@ -5,6 +5,7 @@ import android.content.Context
 import android.text.Editable
 import android.text.Spannable
 import android.text.SpannableStringBuilder
+import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.View.GONE
@@ -25,7 +26,7 @@ import ru.timofeysin.geministore.services.glide.ServiceGlide
 class OrderRecyclerAdapter(
     private val arrayModelOrderGood: MutableList<DataModelOrderGoods>,
     fragmentModel: OrderViewModel,
-    private val orderViewModel :OrderViewModel
+    private val orderViewModel: OrderViewModel
 ) :
     RecyclerView.Adapter<RecyclerView.ViewHolder>() {
     private val fragmentModelNew = fragmentModel
@@ -66,7 +67,7 @@ class OrderRecyclerAdapter(
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        when (holder){
+        when (holder) {
             is MyViewHolderFirst -> getViewHolderZeroPosition(holder, position)
             is MyViewHolder -> getViewHolderGoods(holder, position)
         }
@@ -84,53 +85,93 @@ class OrderRecyclerAdapter(
     private fun getViewHolderGoods(holder: MyViewHolder, position: Int) {
         val context = holder.itemView.context
         holder.nameGoods.text = arrayModelOrderGood[position].nameGoods
-        holder.priceGoods.text = arrayModelOrderGood[position].priceGoods.toString() + " "+arrayModelOrderGood[position].unit
+        holder.priceGoods.text =
+            arrayModelOrderGood[position].priceGoods.toString() + " " + arrayModelOrderGood[position].unit
         holder.totalGoods.text = quantityText(context, arrayModelOrderGood[position])
 
 
 
-            if (arrayModelOrderGood[position].commentGoods == "") {
+        if (arrayModelOrderGood[position].commentGoods == "") {
             holder.commentGoods.visibility = GONE
         } else {
             holder.commentGoods.text = arrayModelOrderGood[position].commentGoods
         }
+
         ServiceGlide().getImage(arrayModelOrderGood[position].id, holder.imageGoods, context)
+
         holder.buttonClear.setOnClickListener {
             holder.quantaty.setText("0")
         }
+
         holder.enterQuantity.setOnClickListener {
             holder.quant.visibility = View.VISIBLE
             holder.quantaty.setText(arrayModelOrderGood[position].completeGoods.toString())
         }
+
         holder.enter.setOnClickListener {
             var quantatyString: String = holder.quantaty.text.toString()
-            if (quantatyString == "") { quantatyString = "0"}
-            val newQuanty : Float = quantatyString.toFloat()
+            if (quantatyString == "") {
+                quantatyString = "0"
+            }
+            val newQuanty: Float = quantatyString.toFloat()
             arrayModelOrderGood[position].completeGoods = newQuanty
             holder.quant.visibility = View.GONE
             fragmentModelNew.updateAdapter(1, position)
         }
+
+        holder.quantaty.setOnKeyListener(object : View.OnKeyListener {
+            override fun onKey(p0: View?, keyCode: Int, p2: KeyEvent?): Boolean {
+                if (keyCode == KeyEvent.KEYCODE_ENTER) {
+                    var quantatyString: String = holder.quantaty.text.toString()
+                    if (quantatyString == "") {
+                        quantatyString = "0"
+                    }
+                    val newQuanty: Float = quantatyString.toFloat()
+                    arrayModelOrderGood[position].completeGoods = newQuanty
+                    holder.quant.visibility = View.GONE
+                    fragmentModelNew.updateAdapter(1, position)
+                    return true
+                }
+                return false
+            }
+        })
+
+
         holder.minusQuantity.setOnClickListener {
             var quantatyString: String = holder.quantaty.text.toString()
-            if (quantatyString == "") { quantatyString = "0"}
-            var newQuanty : Float = quantatyString.toFloat() - 1.0F
-            if (newQuanty < 0.0F){ newQuanty = 0.0F}
+            if (quantatyString == "") {
+                quantatyString = "0"
+            }
+            var newQuanty: Float = quantatyString.toFloat() - 1.0F
+            if (newQuanty < 0.0F) {
+                newQuanty = 0.0F
+            }
             holder.quantaty.setText(newQuanty.toString())
             fragmentModelNew.updateAdapter(1, position)
         }
+
         holder.plusQuantity.setOnClickListener {
             var quantatyString: String = holder.quantaty.text.toString()
-            if (quantatyString == "") { quantatyString = "0"}
-            var newQuanty : Float = quantatyString.toFloat() + 1.0F
-            if (newQuanty < 0.0F){ newQuanty = 0.0F}
+            if (quantatyString == "") {
+                quantatyString = "0"
+            }
+            var newQuanty: Float = quantatyString.toFloat() + 1.0F
+            if (newQuanty < 0.0F) {
+                newQuanty = 0.0F
+            }
             holder.quantaty.setText(newQuanty.toString())
             fragmentModelNew.updateAdapter(1, position)
         }
+
 
 
 
 
     }
+
+
+
+
 
     override fun getItemCount(): Int {
         return arrayModelOrderGood.size
