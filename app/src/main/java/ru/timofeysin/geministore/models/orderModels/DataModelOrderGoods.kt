@@ -22,6 +22,7 @@ class DataModelOrderGoods(orderGoods: RetrofitDataModelOrderGoods?) {
     constructor() : this(RetrofitDataModelOrderGoods())
 
     init {
+            this.id = orderGoods?.getId() ?: ""
             this.priceGoods = orderGoods?.getPriceGoods() ?: 0.0F
             this.totalGoods = orderGoods?.getTotalGoods() ?: 0.0F
             this.completeGoods = orderGoods?.getCompleteGoods() ?: 0.0F
