@@ -94,6 +94,7 @@ class OrderRecyclerAdapter(
         if (arrayModelOrderGood[position].commentGoods == "") {
             holder.commentGoods.visibility = GONE
         } else {
+            holder.commentGoods.visibility = View.VISIBLE
             holder.commentGoods.text = arrayModelOrderGood[position].commentGoods
         }
 
