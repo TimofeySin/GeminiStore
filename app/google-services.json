@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "458195805486",
+    "project_id": "geministore-59f6e",
+    "storage_bucket": "geministore-59f6e.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:458195805486:android:d58cd043f797b8dd1346bf",
+        "android_client_info": {
+          "package_name": "com.example.geministore"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "458195805486-8qsk0g5ha8n0m5ugc6q65h75ofef2q1m.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJk10k4R5K_yiUNyjJasI9wQYkUzr6X9o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "458195805486-8qsk0g5ha8n0m5ugc6q65h75ofef2q1m.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
