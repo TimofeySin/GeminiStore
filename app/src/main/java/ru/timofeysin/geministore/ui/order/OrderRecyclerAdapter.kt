@@ -2,6 +2,7 @@ package ru.timofeysin.geministore.ui.order
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.opengl.Visibility
 import android.text.Editable
 import android.text.Spannable
 import android.text.SpannableStringBuilder
@@ -12,7 +13,9 @@ import android.view.View.GONE
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.cardview.widget.CardView
 import androidx.core.text.color
@@ -43,8 +46,9 @@ class OrderRecyclerAdapter(
         val plusQuantity: Button = itemView.findViewById(R.id.plus)
         val enter: Button = itemView.findViewById(R.id.enter)
         val quant: CardView = itemView.findViewById(R.id.quant)
-        val goodMain: CardView = itemView.findViewById(R.id.good_main)
         val quantaty: EditText = itemView.findViewById(R.id.quantaty)
+        val rollup: LinearLayout = itemView.findViewById(R.id.rollup)
+        val mainFrame :FrameLayout = itemView.findViewById(R.id.main_frame)
     }
 
     class MyViewHolderFirst(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -88,8 +92,16 @@ class OrderRecyclerAdapter(
         holder.priceGoods.text =
             arrayModelOrderGood[position].priceGoods.toString() + " " + arrayModelOrderGood[position].unit
         holder.totalGoods.text = quantityText(context, arrayModelOrderGood[position])
-
-
+        if (arrayModelOrderGood[position].completeGoods >= arrayModelOrderGood[position].totalGoods) {
+           holder.rollup.visibility = GONE
+        }
+        holder.mainFrame.setOnClickListener {
+            if (holder.rollup.visibility == GONE){
+                holder.rollup.visibility = View.VISIBLE}
+            else if (holder.rollup.visibility == View.VISIBLE && arrayModelOrderGood[position].completeGoods >= arrayModelOrderGood[position].totalGoods){
+                holder.rollup.visibility = GONE
+            }
+        }
 
         if (arrayModelOrderGood[position].commentGoods == "") {
             holder.commentGoods.visibility = GONE
@@ -163,15 +175,7 @@ class OrderRecyclerAdapter(
             holder.quantaty.setText(newQuanty.toString())
             fragmentModelNew.updateAdapter(1, position)
         }
-
-
-
-
-
     }
-
-
-
 
 
     override fun getItemCount(): Int {

@@ -2,6 +2,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_frame"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical">
@@ -19,64 +20,74 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
-            android:padding="8dp">
+            android:padding="8dp"
+            android:visibility="visible">
 
             <TextView
                 android:id="@+id/good_description"
                 style="@style/HeaderBold14"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/good_desc" />
-
-            <TextView
-                android:id="@+id/good_comment"
-                style="@style/TextRegular14"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingTop="8dp"
-                android:text="@string/good_comment" />
-
-            <TextView
-                android:id="@+id/good_price"
-                style="@style/HeaderBold14"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_weight="2"
-                android:paddingTop="8dp"
-                android:text="@string/goods_price" />
-
-            <TextView
-                android:id="@+id/good_total"
-                style="@style/TextRegular14"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="center_vertical"
-                android:paddingTop="8dp"
-                android:text="@string/goods_total" />
-
-            <ImageView
-                android:id="@+id/good_image"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:adjustViewBounds="true"
-                android:contentDescription="@string/good_images"
-                android:maxHeight="200dp"
-                android:scaleType="fitCenter"
-                app:srcCompat="@drawable/ic_menu_camera" />
+                android:text="@string/good_desc"
+                android:textSize="20sp" />
 
             <LinearLayout
+                android:id="@+id/rollup"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="horizontal">
+                android:orientation="vertical"
+                android:visibility="visible">
 
-                <Button
-                    android:id="@+id/enter_quantity"
-                    style="@style/Widget.AppCompat.Button.ButtonBar.AlertDialog"
+                <TextView
+                    android:id="@+id/good_comment"
+                    style="@style/TextRegular14"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="8dp"
+                    android:text="@string/good_comment" />
+
+                <TextView
+                    android:id="@+id/good_price"
+                    style="@style/HeaderBold14"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/enter_quantity" />
+                    android:layout_weight="2"
+                    android:paddingTop="8dp"
+                    android:text="@string/goods_price" />
 
+                <TextView
+                    android:id="@+id/good_total"
+                    style="@style/TextRegular14"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:paddingTop="8dp"
+                    android:text="@string/goods_total" />
+
+                <ImageView
+                    android:id="@+id/good_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/good_images"
+                    android:maxHeight="200dp"
+                    android:scaleType="fitCenter"
+                    app:srcCompat="@drawable/ic_menu_camera" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/enter_quantity"
+                        style="@style/Widget.AppCompat.Button.ButtonBar.AlertDialog"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/enter_quantity" />
+
+                </LinearLayout>
             </LinearLayout>
 
             <androidx.cardview.widget.CardView
