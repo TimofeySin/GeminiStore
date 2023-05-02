@@ -167,7 +167,11 @@ class UrovoConnectionService : Service() {
         manager?.createNotificationChannel(serviceChannel)
 
         val notificationIntent = Intent(this, ru.timofeysin.geministore.MainActivity::class.java)
-        val pendingIntent = PendingIntent.getActivity(this, 0, notificationIntent, 0)
+        val pendingIntent = PendingIntent.getActivity(
+            this,
+            0,
+            notificationIntent, PendingIntent.FLAG_IMMUTABLE
+        )
 
         val notification: Notification =
             NotificationCompat.Builder(this, CHANNEL_ID)
