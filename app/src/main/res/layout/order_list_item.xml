@@ -13,6 +13,7 @@
         android:layout_marginTop="10dp"
         android:layout_marginRight="8dp"
         android:layout_marginBottom="10dp"
+        android:visibility="visible"
         app:cardCornerRadius="20dp"
         app:cardElevation="6dp">
 
@@ -28,6 +29,7 @@
                 android:contentDescription="@string/fon_order_list"
                 android:cropToPadding="false"
                 android:scaleType="centerCrop"
+                android:visibility="invisible"
                 app:srcCompat="@drawable/fon_card_list" />
 
             <LinearLayout

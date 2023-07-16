@@ -72,12 +72,12 @@ class OrderRecyclerAdapter(
     @SuppressLint("ClickableViewAccessibility")
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         when (holder) {
-            is MyViewHolderFirst -> getViewHolderZeroPosition(holder, position)
+            is MyViewHolderFirst -> getViewHolderZeroPosition(holder)
             is MyViewHolder -> getViewHolderGoods(holder, position)
         }
     }
 
-    private fun getViewHolderZeroPosition(holder: MyViewHolderFirst, position: Int) {
+    private fun getViewHolderZeroPosition(holder: MyViewHolderFirst) {
         holder.address.text = orderViewModel.address.value
         holder.email.text = orderViewModel.email.value
         holder.phone.text = orderViewModel.phone.value
@@ -93,7 +93,9 @@ class OrderRecyclerAdapter(
             arrayModelOrderGood[position].priceGoods.toString() + " " + arrayModelOrderGood[position].unit
         holder.totalGoods.text = quantityText(context, arrayModelOrderGood[position])
         if (arrayModelOrderGood[position].completeGoods >= arrayModelOrderGood[position].totalGoods) {
-           holder.rollup.visibility = GONE
+           holder.rollup.visibility = GONE}
+        else{
+           holder.rollup.visibility = View.VISIBLE
         }
         holder.mainFrame.setOnClickListener {
             if (holder.rollup.visibility == GONE){
